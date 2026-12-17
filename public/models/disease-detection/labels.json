@@ -1,0 +1,15 @@
+{
+  "labels": [
+    "Healthy",
+    "Rice_Blast",
+    "Bacterial_Leaf_Blight",
+    "Brown_Spot",
+    "Early_Blight",
+    "Late_Blight",
+    "Leaf_Rust",
+    "Tikka_Leaf_Spot",
+    "Ragi_Blast",
+    "Cercospora_Leaf_Spot",
+    "Powdery_Mildew"
+  ]
+}

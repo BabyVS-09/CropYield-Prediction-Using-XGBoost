@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --forest: #06180f;
+    --forest-2: #0b2a1f;
+    --emerald: #10b981;
+    --emerald-deep: #047857;
+    --lime: #c6f432;
+    --mint: #dff5e8;
+    --paper: #f6f3ea;
+    --charcoal: #121714;
+    --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+    --font-sans: 'Instrument Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-sans);
+    background: var(--paper);
+    color: var(--charcoal);
+  }
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+  .font-mono, code, pre { font-family: var(--font-mono); }
+  ::selection { background: var(--lime); color: var(--forest); }
+  :focus-visible { outline: 2px solid var(--emerald); outline-offset: 2px; border-radius: 8px; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-thumb { background: rgba(6,24,15,.25); border-radius: 99px; border: 2px solid transparent; background-clip: content-box; }
+}
+
+.tabular-nums { font-variant-numeric: tabular-nums; }
+
+/* ---------- Atmosphere ---------- */
+.cy-app { position: relative; isolation: isolate; }
+.cy-app::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(60rem 40rem at 85% -10%, rgba(198,244,50,.20), transparent 60%),
+    radial-gradient(50rem 40rem at 0% 30%, rgba(16,185,129,.16), transparent 60%),
+    radial-gradient(40rem 30rem at 70% 110%, rgba(223,245,232,.9), transparent 60%),
+    var(--paper);
+  animation: cy-drift 28s ease-in-out infinite alternate;
+}
+@keyframes cy-drift { to { filter: hue-rotate(12deg) saturate(1.15); transform: scale(1.04); } }
+.cy-grain::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .09; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- Glass surfaces: restyles every existing card without touching markup ---------- */
+.cy-main .bg-white {
+  position: relative;
+  background: linear-gradient(145deg, rgba(255,255,255,.82), rgba(255,255,255,.58));
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  box-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 18px 40px -22px rgba(6,24,15,.28);
+}
+.cy-main .rounded-xl { border-radius: 1.5rem; }
+.cy-main .rounded-lg { border-radius: 1rem; }
+.cy-main .border-slate-200, .cy-main .border-slate-300 { border-color: rgba(6,24,15,.09); }
+.cy-main .border-slate-100 { border-color: rgba(6,24,15,.06); }
+.cy-main .divide-slate-100 > :not(:last-child) { border-color: rgba(6,24,15,.07); }
+
+/* cursor spotlight on cards (driven by one delegated pointer listener in App) */
+.cy-main .rounded-xl.bg-white::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0;
+  transition: opacity .35s var(--ease-out);
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(198,244,50,.22), transparent 55%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  padding: 1.5px;
+  background-color: transparent;
+}
+.cy-main .rounded-xl.bg-white:hover::before { opacity: 1; background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(16,185,129,.9), transparent 60%); }
+.cy-main section.rounded-xl.bg-white, .cy-main div.rounded-xl.bg-white {
+  transition: transform .5s var(--ease-out), box-shadow .5s var(--ease-out);
+}
+@media (hover: hover) {
+  .cy-main div.rounded-xl.bg-white:hover { transform: translateY(-3px); box-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 28px 50px -24px rgba(4,120,87,.4); }
+}
+
+/* ---------- Buttons ---------- */
+.cy-main button.bg-emerald-700, .cy-main a.bg-emerald-700, .cy-main button.bg-emerald-600 {
+  background: linear-gradient(135deg, #0b8a5f, #10b981 60%, #3fd68f);
+  color: #fff; border: 0;
+  box-shadow: 0 10px 24px -10px rgba(16,185,129,.8), 0 0 0 1px rgba(255,255,255,.18) inset;
+  transition: transform .3s var(--ease-out), box-shadow .3s var(--ease-out), filter .3s;
+}
+.cy-main button.bg-emerald-700:hover:not(:disabled), .cy-main a.bg-emerald-700:hover {
+  transform: translateY(-2px); filter: brightness(1.06);
+  box-shadow: 0 16px 30px -10px rgba(16,185,129,.9), 0 0 0 1px rgba(255,255,255,.3) inset;
+}
+.cy-main button.bg-emerald-700:active:not(:disabled) { transform: translateY(0) scale(.98); }
+.cy-main button:disabled { filter: grayscale(.5); }
+
+/* ---------- Form controls ---------- */
+.cy-main input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),
+.cy-main select, .cy-main textarea {
+  background: rgba(255,255,255,.7); border-color: rgba(6,24,15,.14); border-radius: .75rem;
+  transition: box-shadow .25s, border-color .25s, background .25s;
+}
+.cy-main input:focus, .cy-main select:focus, .cy-main textarea:focus {
+  outline: none; border-color: var(--emerald); background: #fff; box-shadow: 0 0 0 4px rgba(16,185,129,.18);
+}
+.cy-main input[type=range] { accent-color: var(--emerald); }
+.cy-main input[type=checkbox], .cy-main input[type=radio] { accent-color: var(--emerald-deep); }
+
+/* ---------- Tables ---------- */
+.cy-main table thead th { background: rgba(6,24,15,.045); font-family: var(--font-display); letter-spacing: 0; }
+.cy-main table tbody tr { transition: background .2s; }
+.cy-main table tbody tr:hover { background: rgba(198,244,50,.16); }
+
+/* ---------- Hero + display type ---------- */
+.cy-display { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.045em; line-height: .88; text-transform: uppercase; font-variation-settings: "opsz" 96; }
+.cy-lime-text { background: linear-gradient(100deg, var(--lime), #7ff0b0 60%, var(--lime)); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: cy-shine 6s linear infinite; }
+@keyframes cy-shine { to { background-position: -200% 0; } }
+.cy-glass-dark {
+  background: linear-gradient(150deg, rgba(255,255,255,.16), rgba(255,255,255,.05));
+  border: 1px solid rgba(255,255,255,.18);
+  backdrop-filter: blur(22px) saturate(1.5); -webkit-backdrop-filter: blur(22px) saturate(1.5);
+  box-shadow: 0 30px 60px -30px rgba(0,0,0,.7), 0 1px 0 rgba(255,255,255,.25) inset;
+}
+.cy-gradient-border { position: relative; }
+.cy-gradient-border::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; pointer-events: none;
+  background: conic-gradient(from var(--a, 0deg), rgba(198,244,50,.9), rgba(16,185,129,.1), rgba(198,244,50,.9));
+  -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: cy-spin 8s linear infinite;
+}
+@property --a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes cy-spin { to { --a: 360deg; } }
+
+@keyframes cy-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes cy-scan { 0% { top: 0; } 100% { top: 100%; } }
+@keyframes cy-pulse-ring { 0% { transform: scale(.8); opacity: .8; } 100% { transform: scale(2.2); opacity: 0; } }
+.cy-float { animation: cy-float 7s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}

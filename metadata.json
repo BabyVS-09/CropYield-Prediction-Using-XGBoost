@@ -1,0 +1,8 @@
+{
+  "name": "CropYield AI",
+  "description": "An XGBoost-Based Predictive Framework for Crop Yield Estimation with Dataset Cleaning, Batch Prediction, and TensorFlow.js Crop Image Analysis.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
